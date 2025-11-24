@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-header">
+    <h1>Личный кабинет: {{ user.username }}</h1>
+    <div class="stats">
+        <div class="stat-box">
+            <h3>Всего открытий</h3>
+            <p>{{ user.profile.total_opened_packs }}</p>
+        </div>
+        <div class="stat-box">
+            <h3>Уникальных карт</h3>
+            <p>{{ user.profile.total_unique_cards }} / {{ total_cards_count }}</p>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Ваша коллекция</h2>
+<div class="cards-grid">
+    {% for item in collection %}
+        <div class="card-item rarity-{{ item.card.rarity }} {% if not item.is_owned %}locked{% endif %}">
+            <div class="card-image">
+                <img src="{{ item.card.image.url }}" alt="{{ item.card.name }}">
+                {% if not item.is_owned %}
+                <div class="lock-overlay">🔒</div>
+                {% endif %}
+            </div>
+            <div class="card-info">
+                <h3>{{ item.card.name }}</h3>
+                <span class="badge">{{ item.card.get_rarity_display }}</span>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

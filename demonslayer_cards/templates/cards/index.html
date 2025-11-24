@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="glitch-text" data-text="Истребители Демонов">Истребители Демонов</h1>
+        <p class="hero-desc">
+            Вступай в ряды организации. Собери легендарных Хашира, овладей дыханием
+            и уничтожь Музана. Твоя коллекция определяет твою силу.
+        </p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="cta-button">Начать путь</a>
+        {% endif %}
+    </div>
+</section>
+
+<div class="container fade-in-up">
+    <h2 class="section-title"><span>Архив</span> Охотников</h2>
+    <div class="cards-grid">
+        {% for card in cards %}
+            <div class="card-item rarity-{{ card.rarity }}">
+                <div class="card-inner">
+                    <div class="card-image">
+                        <img src="{{ card.image.url }}" alt="{{ card.name }}">
+                        <div class="card-overlay"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>{{ card.name }}</h3>
+                            <span class="rarity-badge {{ card.rarity }}">{{ card.get_rarity_display }}</span>
+                        </div>
+                        <p class="card-desc">{{ card.description|truncatechars:60 }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

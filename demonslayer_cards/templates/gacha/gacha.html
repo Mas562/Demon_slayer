@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="gacha-container">
+    <h1>Призыв клинка</h1>
+
+    <div class="roulette-window">
+        <div class="roulette-pointer"></div>
+        <div class="roulette-strip" id="roulette-strip">
+            </div>
+    </div>
+
+    <button id="roll-btn" class="btn-primary">Призвать (Бесплатно)</button>
+
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="res-title"></h2>
+            <div id="res-glow" class="glow-container">
+                <img id="res-img" src="" alt="">
+            </div>
+            <p id="res-desc"></p>
+            <button id="close-modal" class="btn-secondary">Забрать</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Передаем данные из Django в JS
+    const ALL_CARDS = {{ all_cards_json|safe }};
+</script>
+<script src="{% static 'js/gacha.js' %}"></script>
+{% endblock %}

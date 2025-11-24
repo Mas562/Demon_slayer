@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon Slayer Corps | Archives</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div id="particles"></div>
+
+    <div class="wrapper">
+        <nav class="navbar glass">
+            <div class="logo">
+                <span class="logo-jp">鬼滅</span>
+                <span class="logo-en">CORPS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'index' %}" class="nav-item">Каталог</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'gacha' %}" class="nav-item btn-gacha">ПРИЗЫВ</a></li>
+                    <li><a href="{% url 'profile' %}" class="nav-item">Профиль</a></li>
+                    <li>
+                        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-item btn-text">Выйти</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}" class="nav-item">Вход</a></li>
+                    <li><a href="{% url 'register' %}" class="nav-item btn-register">Вступить</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="glass-footer">
+            <div class="footer-content">
+                <p>Demon Slayer Fan Project | 2025</p>
+                <p class="sub-footer">Made with Breath of Code 🌊</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{% static 'js/particles.js' %}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

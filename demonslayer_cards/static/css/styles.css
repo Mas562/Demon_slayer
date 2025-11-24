@@ -1,0 +1,168 @@
+:root {
+    --bg-dark: #0f0f12;
+    --bg-secondary: #1a1a20;
+    --primary: #2ecc71; /* Tanjiro Green */
+    --accent: #e74c3c; /* Rengoku Red */
+    --gold: #f1c40f;   /* Zenitsu Yellow */
+    --text: #ffffff;
+    --text-muted: #a0a0a0;
+    --glass: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Montserrat', sans-serif;
+    --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Фон с частицами */
+#particles {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1a1a24 0%, #000000 100%);
+    pointer-events: none;
+}
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* Структура для прижатия футера */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content { flex: 1; }
+
+/* Навигация */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(15, 15, 18, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    position: sticky; top: 0; z-index: 100;
+}
+
+.logo { font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; }
+.logo-jp { color: var(--accent); margin-right: 5px; font-family: var(--font-jp); }
+
+.nav-links { list-style: none; display: flex; align-items: center; gap: 30px; }
+.nav-item { text-decoration: none; color: var(--text); font-weight: 600; transition: 0.3s; font-size: 0.9rem; text-transform: uppercase;}
+.nav-item:hover { color: var(--primary); }
+
+.btn-gacha {
+    color: var(--gold) !important;
+    text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+    border: 1px solid var(--gold);
+    padding: 8px 20px;
+    border-radius: 4px;
+}
+.btn-gacha:hover { background: rgba(241, 196, 15, 0.1); box-shadow: 0 0 20px rgba(241, 196, 15, 0.3); }
+
+.btn-text { background: none; border: none; cursor: pointer; font-family: inherit; }
+
+/* Hero Section */
+.hero {
+    height: 70vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(to bottom, transparent, var(--bg-dark)), url('https://w.wallhaven.cc/full/pk/wallhaven-pkkmvp.jpg') center/cover no-repeat;
+    /* Можно заменить URL на локальную картинку, если есть */
+    margin-bottom: 40px;
+}
+.hero-content { max-width: 800px; padding: 20px; animation: fadeIn 1.5s ease-out; }
+.hero h1 {
+    font-size: 4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 20px;
+    background: linear-gradient(45deg, #fff, #a0a0a0); -webkit-background-clip: text; color: transparent;
+}
+.hero-desc { font-size: 1.2rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 30px; }
+
+.cta-button {
+    display: inline-block; padding: 15px 40px;
+    background: var(--accent); color: white; text-decoration: none;
+    font-weight: bold; text-transform: uppercase; letter-spacing: 2px;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: 0.3s;
+}
+.cta-button:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(231, 76, 60, 0.4); }
+
+/* Карточки */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 20px 60px; }
+.section-title { font-size: 2.5rem; margin-bottom: 40px; border-left: 5px solid var(--primary); padding-left: 20px; }
+.section-title span { color: var(--primary); }
+
+.cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px;
+}
+
+.card-item {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--glass-border);
+}
+
+.card-item:hover { transform: translateY(-10px); z-index: 10; }
+
+.card-image { height: 320px; position: relative; overflow: hidden; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.card-item:hover .card-image img { transform: scale(1.1); }
+
+.card-content { padding: 20px; position: relative; z-index: 2; background: var(--bg-secondary); }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.card-header h3 { font-size: 1.1rem; }
+
+.rarity-badge { font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; font-weight: bold; text-transform: uppercase; }
+.rarity-badge.COMMON { background: #555; color: #fff; }
+.rarity-badge.RARE { background: #3498db; color: #fff; box-shadow: 0 0 10px rgba(52, 152, 219, 0.4); }
+.rarity-badge.ULTRA_RARE { background: var(--gold); color: #000; box-shadow: 0 0 15px rgba(241, 196, 15, 0.6); }
+
+/* Эффекты свечения границ для карточек */
+.rarity-COMMON:hover { border-color: #777; }
+.rarity-RARE:hover { border-color: #3498db; box-shadow: 0 10px 20px rgba(52, 152, 219, 0.2); }
+.rarity-ULTRA_RARE:hover { border-color: var(--gold); box-shadow: 0 10px 30px rgba(241, 196, 15, 0.3); }
+
+/* Footer */
+.glass-footer {
+    background: #000;
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    margin-top: auto; /* Прижимает футер вниз */
+}
+.sub-footer { color: var(--text-muted); font-size: 0.8rem; margin-top: 10px; }
+
+/* Анимации */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in-up { animation: fadeIn 1s forwards; opacity: 0; animation-delay: 0.5s; }
+
+/* Gacha Specifics Override */
+.gacha-container { text-align: center; padding: 50px 0; }
+.roulette-window { border: 2px solid var(--accent); margin: 0 auto 30px; border-radius: 8px; max-width: 800px; background: #000; box-shadow: 0 0 30px rgba(231, 76, 60, 0.2); }
+.btn-primary {
+    background: var(--primary); color: #000; padding: 15px 50px; border: none;
+    font-weight: 900; font-size: 1.2rem; cursor: pointer; clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: 0.3s;
+}
+.btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary); }
